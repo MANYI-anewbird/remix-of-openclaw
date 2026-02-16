@@ -137,6 +137,10 @@ export async function handleToolExecutionStart(
   if (ctx.params.onBlockReplyFlush) {
     void ctx.params.onBlockReplyFlush();
   }
+  // Hold the coalescer so text coalesces with post-tool text instead of firing mid-tool
+  if (ctx.params.onBlockReplyHold) {
+    ctx.params.onBlockReplyHold();
+  }
 
   const rawToolName = String(evt.toolName);
   const toolName = normalizeToolName(rawToolName);
@@ -260,6 +264,9 @@ export async function handleToolExecutionEnd(
     result?: unknown;
   },
 ) {
+  // Resume coalescer idle timer now that tool execution is complete
+  ctx.params.onBlockReplyResume?.();
+
   const toolName = normalizeToolName(String(evt.toolName));
   const toolCallId = String(evt.toolCallId);
   const isError = Boolean(evt.isError);
