@@ -1,19 +1,23 @@
 # Money Maker Bot
 
-> A financial intelligence assistant built on [Clawdbot](https://github.com/clawdbot/clawdbot) - your AI-powered edge for sports betting, NFT trading, and portfolio analysis.
+> A financial intelligence assistant built on [OpenClaw](https://github.com/openclaw/openclaw) - your AI-powered edge for sports betting, NFT trading, and portfolio analysis.
 
-# 🦞 OpenClaw — Personal AI Assistant
+<p align="center">
+  <img src="docs/demo.svg" alt="Money Maker Bot Architecture" width="800"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/openclaw/openclaw"><img src="https://img.shields.io/badge/Built%20on-OpenClaw-blue?style=for-the-badge" alt="Built on OpenClaw"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License"></a>
+</p>
+
+# OpenClaw — Personal AI Assistant
 
 <p align="center">
     <picture>
         <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-logo-text-dark.png">
         <img src="https://raw.githubusercontent.com/openclaw/openclaw/main/docs/assets/openclaw-logo-text.png" alt="OpenClaw" width="500">
     </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/clawdbot/clawdbot"><img src="https://img.shields.io/badge/Built%20on-Clawdbot-blue?style=for-the-badge" alt="Built on Clawdbot"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License"></a>
 </p>
 
 ## What Makes This Fork Different
