@@ -114,7 +114,7 @@ export function resolveTelegramThreadSpec(params: {
  * Build thread params for Telegram API calls (messages, media).
  *
  * IMPORTANT: Thread IDs behave differently based on chat type:
- * - DMs (private chats): Never send thread_id (threads don't exist)
+ * - DMs (private chats): include thread_id when present; send path retries without thread on failure
  * - Forum topics: Skip thread_id=1 (General topic), include others
  * - Regular groups: Thread IDs are ignored by Telegram
  *
@@ -130,9 +130,9 @@ export function buildTelegramThreadParams(thread?: TelegramThreadSpec | null) {
   }
   const normalized = Math.trunc(thread.id);
 
-  // Never send thread_id for DMs (threads don't exist in private chats)
+  // For DM topics, include thread id and let send path retry without thread on API rejection.
   if (thread.scope === "dm") {
-    return undefined;
+    return { message_thread_id: normalized };
   }
 
   // Telegram rejects message_thread_id=1 for General forum topic
