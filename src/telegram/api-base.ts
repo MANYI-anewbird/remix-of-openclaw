@@ -38,7 +38,7 @@ export function isCustomTelegramApi(apiBase: string): boolean {
  * (local Bot API server returns these instead of relative paths).
  */
 export function isLocalBotApiFilePath(filePath: string): boolean {
-  return filePath.startsWith("/");
+  return filePath.startsWith("/") || /^[A-Za-z]:[\\/]/.test(filePath);
 }
 
 /**
