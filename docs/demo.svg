@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#161b22;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#238636;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a7f37;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f6feb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1158c7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#8957e5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6e40c9;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bgGrad)"/>
+  
+  <!-- Title -->
+  <text x="400" y="35" text-anchor="middle" fill="#58a6ff" font-family="Arial, sans-serif" font-size="22" font-weight="bold">Money Maker Bot - AI Financial Assistant</text>
+  
+  <!-- Sports Betting Module -->
+  <rect x="40" y="70" width="220" height="150" rx="12" fill="#21262d" stroke="#238636" stroke-width="2"/>
+  <text x="150" y="100" text-anchor="middle" fill="#238636" font-family="Arial, sans-serif" font-size="14" font-weight="bold">SPORTS BETTING</text>
+  <text x="150" y="125" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Live Odds API</text>
+  <text x="150" y="145" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Kelly Criterion</text>
+  <text x="150" y="165" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Multi-Sport Analysis</text>
+  <text x="150" y="185" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Value Bet Detection</text>
+  <!-- Animated indicator -->
+  <circle cx="60" cy="90" r="5" fill="#238636">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- NFT Tracker Module -->
+  <rect x="290" y="70" width="220" height="150" rx="12" fill="#21262d" stroke="#1f6feb" stroke-width="2"/>
+  <text x="400" y="100" text-anchor="middle" fill="#1f6feb" font-family="Arial, sans-serif" font-size="14" font-weight="bold">NFT TRACKER</text>
+  <text x="400" y="125" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">OpenSea Integration</text>
+  <text x="400" y="145" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Floor Price Alerts</text>
+  <text x="400" y="165" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Rarity Analysis</text>
+  <text x="400" y="185" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Whale Tracking</text>
+  <circle cx="310" cy="90" r="5" fill="#1f6feb">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+  </circle>
+  
+  <!-- Data Viz Module -->
+  <rect x="540" y="70" width="220" height="150" rx="12" fill="#21262d" stroke="#8957e5" stroke-width="2"/>
+  <text x="650" y="100" text-anchor="middle" fill="#8957e5" font-family="Arial, sans-serif" font-size="14" font-weight="bold">DATA VISUALIZATION</text>
+  <text x="650" y="125" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Interactive Charts</text>
+  <text x="650" y="145" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Portfolio Analytics</text>
+  <text x="650" y="165" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Performance Metrics</text>
+  <text x="650" y="185" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Export Reports</text>
+  <circle cx="560" cy="90" r="5" fill="#8957e5">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" begin="1s"/>
+  </circle>
+  
+  <!-- OpenClaw Core -->
+  <rect x="250" y="260" width="300" height="100" rx="12" fill="#21262d" stroke="#f78166" stroke-width="2"/>
+  <text x="400" y="295" text-anchor="middle" fill="#f78166" font-family="Arial, sans-serif" font-size="16" font-weight="bold">OpenClaw Core</text>
+  <text x="400" y="320" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">AI-Powered Skill Execution Engine</text>
+  <text x="400" y="340" text-anchor="middle" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">Natural Language Commands | Extensible Skills</text>
+  
+  <!-- Connection Lines with Animation -->
+  <line x1="150" y1="220" x2="300" y2="260" stroke="#238636" stroke-width="2" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/>
+  </line>
+  <line x1="400" y1="220" x2="400" y2="260" stroke="#1f6feb" stroke-width="2" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite" begin="0.3s"/>
+  </line>
+  <line x1="650" y1="220" x2="500" y2="260" stroke="#8957e5" stroke-width="2" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite" begin="0.6s"/>
+  </line>
+  
+  <!-- Output Arrow -->
+  <path d="M400 360 L400 400 L420 385 M400 400 L380 385" stroke="#f78166" stroke-width="2" fill="none">
+    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <text x="400" y="430" text-anchor="middle" fill="#f78166" font-family="Arial, sans-serif" font-size="12">Actionable Insights</text>
+  
+  <!-- Tech badges -->
+  <text x="400" y="445" text-anchor="middle" fill="#484f58" font-family="Arial, sans-serif" font-size="9">TypeScript | Node.js | OpenClaw SDK | REST APIs</text>
+</svg>

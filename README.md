@@ -1,4 +1,17 @@
-# 🦞 OpenClaw — Personal AI Assistant
+# Money Maker Bot
+
+> A financial intelligence assistant built on [OpenClaw](https://github.com/openclaw/openclaw) - your AI-powered edge for sports betting, NFT trading, and portfolio analysis.
+
+<p align="center">
+  <img src="docs/demo.svg" alt="Money Maker Bot Architecture" width="800"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/openclaw/openclaw"><img src="https://img.shields.io/badge/Built%20on-OpenClaw-blue?style=for-the-badge" alt="Built on OpenClaw"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License"></a>
+</p>
+
+# OpenClaw — Personal AI Assistant
 
 <p align="center">
     <picture>
@@ -7,9 +20,82 @@
     </picture>
 </p>
 
-<p align="center">
-  <strong>EXFOLIATE! EXFOLIATE!</strong>
-</p>
+## What Makes This Fork Different
+
+Money Maker Bot transforms Clawdbot into a specialized financial analysis assistant. While Clawdbot is a general-purpose AI assistant, this fork adds custom skills and configurations specifically designed for finding alpha in sports betting markets, tracking NFT floor prices and whale movements, visualizing portfolio performance in your terminal, and receiving real-time alerts via Telegram when opportunities arise.
+
+## Custom Financial Skills
+
+This fork includes three custom skills not found in the upstream Clawdbot:
+
+### Sports Betting Odds Analyzer
+
+Compare betting lines across multiple sportsbooks to find value. Supports NFL, NBA, MLB, NHL, and MLS with real-time odds from The Odds API.
+
+```bash
+# Get NFL spreads across all books
+curl -s "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds/?apiKey=$ODDS_API_KEY&regions=us&markets=spreads" | jq '.[] | {game: "\(.home_team) vs \(.away_team)", odds: .bookmakers[].markets[].outcomes}'
+```
+
+### NFT Price Tracker
+
+Monitor floor prices, sales volume, and whale activity for top Ethereum collections including BAYC, MAYC, CryptoPunks, Azuki, and more.
+
+```bash
+# Get BAYC floor price
+curl -s "https://api.reservoir.tools/collections/v6?slug=boredapeyachtclub" | jq '.collections[0] | {name: .name, floor: .floorAsk.price.amount.native, volume24h: .volume["1day"]}'
+```
+
+### Data Visualization
+
+Generate charts and graphs directly in your terminal from CSV/JSON data using YouPlot and termgraph.
+
+```bash
+# Visualize portfolio allocation
+echo "BTC,45\nETH,30\nSOL,15\nOther,10" | uplot bar -d, -t "Portfolio Allocation"
+```
+
+## Quick Start
+
+```bash
+# Clone this fork
+git clone https://github.com/ianalloway/Money-maker-bot.git
+cd Money-maker-bot
+
+# Install dependencies
+pnpm install
+pnpm build
+
+# Run the onboarding wizard
+pnpm clawdbot onboard --install-daemon
+
+# Start the gateway
+pnpm clawdbot gateway --port 18789 --verbose
+```
+
+## Configuration for Financial Analysis
+
+Add these environment variables to enable the financial skills:
+
+```bash
+# Sports betting odds (free tier: 500 requests/month)
+export ODDS_API_KEY="your-key-from-the-odds-api.com"
+
+# NFT tracking (optional, Reservoir API is free without key)
+export OPENSEA_API_KEY="your-opensea-api-key"
+```
+
+## Example Use Cases
+
+**Finding Value Bets**: Ask the bot to compare spreads across DraftKings, FanDuel, and BetMGM for tonight's NBA games and highlight any lines with 2+ point differences.
+
+**NFT Floor Alerts**: Set up a cron job to alert you via Telegram when MAYC floor drops below 5 ETH.
+
+**Portfolio Tracking**: Generate a weekly performance chart of your crypto holdings directly in your terminal.
+
+---
+
+## Original Clawdbot Documentation
 
 <p align="center">
   <a href="https://github.com/openclaw/openclaw/actions/workflows/ci.yml?branch=main"><img src="https://img.shields.io/github/actions/workflow/status/openclaw/openclaw/ci.yml?branch=main&style=for-the-badge" alt="CI status"></a>
