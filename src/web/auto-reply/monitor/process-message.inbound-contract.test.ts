@@ -56,7 +56,7 @@ function makeProcessMessageArgs(params: {
   } as any;
 }
 
-vi.mock("../../../auto-reply/reply/provider-dispatcher.js", () => ({
+vi.mock("../../../auto-reply/reply/provider-dispatcher", () => ({
   // oxlint-disable-next-line typescript/no-explicit-any
   dispatchReplyWithBufferedBlockDispatcher: vi.fn(async (params: any) => {
     capturedDispatchParams = params;
