@@ -1,3 +1,5 @@
+import { handleDebuggerDetach, cancelAllPendingReattach } from './background-logic.js'
+
 const DEFAULT_PORT = 18792
 
 const BADGE = {
@@ -123,10 +125,7 @@ function onRelayClosed(reason) {
   tabs.clear()
   tabBySession.clear()
   childSessionToTab.clear()
-  for (const cleanup of pendingReattach.values()) {
-    cleanup()
-  }
-  pendingReattach.clear()
+  cancelAllPendingReattach(pendingReattach)
 }
 
 function sendToRelay(payload) {
@@ -435,51 +434,17 @@ function onDebuggerEvent(source, method, params) {
 }
 
 function onDebuggerDetach(source, reason) {
-  const tabId = source.tabId
-  if (!tabId) return
-  if (!tabs.has(tabId)) return
-
-  // User-initiated or intentional detaches — don't auto-reattach
-  if (reason === 'canceled_by_user' || reason === 'replaced_with_devtools') {
-    void detachTab(tabId, reason)
-    return
-  }
-
-  // Cancel any previous pending reattach for this tab (rapid navigation guard)
-  const prevCleanup = pendingReattach.get(tabId)
-  if (prevCleanup) prevCleanup()
-
-  // Transient detach (navigation, target_crashed, etc.) — try to re-attach after page loads
-  setBadge(tabId, 'connecting')
-  const cleanup = () => {
-    chrome.tabs.onUpdated.removeListener(onUpdated)
-    chrome.tabs.onRemoved.removeListener(onRemoved)
-    clearTimeout(timeout)
-    pendingReattach.delete(tabId)
-  }
-  const onUpdated = async (updatedTabId, changeInfo) => {
-    if (updatedTabId !== tabId || changeInfo.status !== 'complete') return
-    cleanup()
-    try {
-      await ensureRelayConnection()
-      await attachTab(tabId)
-    } catch {
-      void detachTab(tabId, reason)
-    }
-  }
-  const onRemoved = (removedTabId) => {
-    if (removedTabId !== tabId) return
-    cleanup()
-    void detachTab(tabId, 'tab_closed')
-  }
-  chrome.tabs.onUpdated.addListener(onUpdated)
-  chrome.tabs.onRemoved.addListener(onRemoved)
-  pendingReattach.set(tabId, cleanup)
-  // Give up after 10 seconds
-  const timeout = setTimeout(() => {
-    cleanup()
-    void detachTab(tabId, reason)
-  }, 10_000)
+  handleDebuggerDetach(source, reason, {
+    tabs,
+    pendingReattach,
+    setBadge,
+    detachTab,
+    ensureRelayConnection,
+    attachTab,
+    tabEvents: { onUpdated: chrome.tabs.onUpdated, onRemoved: chrome.tabs.onRemoved },
+    setTimeout,
+    clearTimeout,
+  })
 }
 
 chrome.action.onClicked.addListener(() => void connectOrToggleForActiveTab())
