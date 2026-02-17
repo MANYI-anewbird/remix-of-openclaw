@@ -70,6 +70,7 @@ import { buildSystemPromptReport } from "../../system-prompt-report.js";
 import { resolveTranscriptPolicy } from "../../transcript-policy.js";
 import { DEFAULT_BOOTSTRAP_FILENAME } from "../../workspace.js";
 import { isRunnerAbortError } from "../abort.js";
+import { wrapStreamFnWithBuffer } from "../buffered-stream.js";
 import { appendCacheTtlTimestamp, isCacheTtlEligibleProvider } from "../cache-ttl.js";
 import { buildEmbeddedExtensionPaths } from "../extensions.js";
 import { applyExtraParamsToAgent } from "../extra-params.js";
@@ -647,6 +648,11 @@ export async function runEmbeddedAttempt(
         );
       }
 
+      // Buffer Google model streams: collect the full response before replaying
+      // events downstream. Prevents Gemini CLI OAuth streams from being
+      // interrupted while downstream is processing.
+      activeSession.agent.streamFn = wrapStreamFnWithBuffer(activeSession.agent.streamFn);
+
       try {
         const prior = await sanitizeSessionHistory({
           messages: activeSession.messages,
@@ -866,6 +872,7 @@ export async function runEmbeddedAttempt(
         // Run before_prompt_build hooks to allow plugins to inject prompt context.
         // Legacy compatibility: before_agent_start is also checked for context fields.
         let effectivePrompt = params.prompt;
+        let effectiveSystemPrompt = systemPromptText;
         const hookCtx = {
           agentId: hookAgentId,
           sessionKey: params.sessionKey,
@@ -893,6 +900,7 @@ export async function runEmbeddedAttempt(
                 {
                   prompt: params.prompt,
                   messages: activeSession.messages,
+                  systemPrompt: systemPromptText,
                 },
                 hookCtx,
               )
@@ -910,6 +918,11 @@ export async function runEmbeddedAttempt(
             .join("\n\n"),
         };
         {
+          if (hookResult?.systemPrompt) {
+            activeSession.agent.setSystemPrompt(hookResult.systemPrompt);
+            effectiveSystemPrompt = hookResult.systemPrompt;
+            log.debug(`hooks: replaced system prompt (${hookResult.systemPrompt.length} chars)`);
+          }
           if (hookResult?.prependContext) {
             effectivePrompt = `${hookResult.prependContext}\n\n${params.prompt}`;
             log.debug(
@@ -921,6 +934,7 @@ export async function runEmbeddedAttempt(
         log.debug(`embedded run prompt start: runId=${params.runId} sessionId=${params.sessionId}`);
         cacheTrace?.recordStage("prompt:before", {
           prompt: effectivePrompt,
+          system: effectiveSystemPrompt,
           messages: activeSession.messages,
         });
 
