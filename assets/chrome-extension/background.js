@@ -123,6 +123,10 @@ function onRelayClosed(reason) {
   tabs.clear()
   tabBySession.clear()
   childSessionToTab.clear()
+  for (const cleanup of pendingReattach.values()) {
+    cleanup()
+  }
+  pendingReattach.clear()
 }
 
 function sendToRelay(payload) {
@@ -250,6 +254,10 @@ async function attachTab(tabId, opts = {}) {
 }
 
 async function detachTab(tabId, reason) {
+  // Cancel any pending reattach
+  const cleanup = pendingReattach.get(tabId)
+  if (cleanup) cleanup()
+
   const tab = tabs.get(tabId)
   if (tab?.sessionId && tab?.targetId) {
     try {
@@ -431,17 +439,17 @@ function onDebuggerDetach(source, reason) {
   if (!tabId) return
   if (!tabs.has(tabId)) return
 
-  // User clicked "Cancel" on the debugging infobar — respect it
-  if (reason === 'canceled_by_user') {
+  // User-initiated or intentional detaches — don't auto-reattach
+  if (reason === 'canceled_by_user' || reason === 'replaced_with_devtools') {
     void detachTab(tabId, reason)
     return
   }
 
-  // Cancel any pending reattach for this tab (rapid navigation guard)
+  // Cancel any previous pending reattach for this tab (rapid navigation guard)
   const prevCleanup = pendingReattach.get(tabId)
   if (prevCleanup) prevCleanup()
 
-  // Navigation-related detach — try to re-attach after the page loads
+  // Transient detach (navigation, target_crashed, etc.) — try to re-attach after page loads
   setBadge(tabId, 'connecting')
   const cleanup = () => {
     chrome.tabs.onUpdated.removeListener(onUpdated)
