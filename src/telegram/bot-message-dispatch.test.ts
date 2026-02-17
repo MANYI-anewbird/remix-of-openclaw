@@ -479,4 +479,18 @@ describe("dispatchTelegramMessage draft streaming", () => {
       }),
     );
   });
+  it("skips redundant tool error summaries for Telegram", async () => {
+    dispatchReplyWithBufferedBlockDispatcher.mockImplementation(async ({ dispatcherOptions }) => {
+      await dispatcherOptions.deliver(
+        { text: "⚠️ 🛠️ Exec: cat /nonexistent failed: No such file", isError: true },
+        { kind: "tool" },
+      );
+      return { queuedFinal: true };
+    });
+    deliverReplies.mockResolvedValue({ delivered: true });
+
+    await dispatchWithContext({ context: createContext() });
+
+    expect(deliverReplies).not.toHaveBeenCalled();
+  });
 });
