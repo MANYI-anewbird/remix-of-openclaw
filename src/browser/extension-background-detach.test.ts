@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ReattachDeps } from "../../assets/chrome-extension/background-logic.js";
 import {
   cancelAllPendingReattach,
   handleDebuggerDetach,
@@ -34,7 +33,7 @@ function createEventBus(): EventBus {
   };
 }
 
-function makeDeps(overrides: Partial<ReattachDeps> = {}) {
+function makeDeps(overrides: Record<string, unknown> = {}) {
   return {
     tabs: new Map(),
     pendingReattach: new Map(),
