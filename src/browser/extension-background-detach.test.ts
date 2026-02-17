@@ -114,8 +114,19 @@ describe("handleDebuggerDetach", () => {
     deps.tabEvents.onUpdated.fire(42, { status: "complete" });
     await vi.advanceTimersByTimeAsync(0);
 
+    // Old session must be cleaned up before reattach to avoid orphaned
+    // entries in tabBySession and missing detachedFromTarget relay events.
+    expect(deps.detachTab).toHaveBeenCalledWith(42, "target_crashed");
     expect(deps.ensureRelayConnection).toHaveBeenCalledOnce();
     expect(deps.attachTab).toHaveBeenCalledWith(42);
+
+    // Verify ordering: detachTab → ensureRelayConnection → attachTab
+    const detachOrder = deps.detachTab.mock.invocationCallOrder[0];
+    const relayOrder = deps.ensureRelayConnection.mock.invocationCallOrder[0];
+    const attachOrder = deps.attachTab.mock.invocationCallOrder[0];
+    expect(detachOrder).toBeLessThan(relayOrder);
+    expect(relayOrder).toBeLessThan(attachOrder);
+
     expect(deps.tabEvents.onUpdated.listenerCount).toBe(0);
     expect(deps.tabEvents.onRemoved.listenerCount).toBe(0);
     expect(deps.pendingReattach.has(42)).toBe(false);
@@ -185,7 +196,10 @@ describe("handleDebuggerDetach", () => {
     deps.tabEvents.onUpdated.fire(42, { status: "complete" });
     await vi.advanceTimersByTimeAsync(0);
 
-    expect(deps.detachTab).toHaveBeenCalledWith(42, "target_crashed");
+    // Called twice: first to clean up old session, then as fallback on attach failure.
+    expect(deps.detachTab).toHaveBeenCalledTimes(2);
+    expect(deps.detachTab).toHaveBeenNthCalledWith(1, 42, "target_crashed");
+    expect(deps.detachTab).toHaveBeenNthCalledWith(2, 42, "target_crashed");
   });
 
   it("falls back to detachTab when relay connection fails", async () => {
@@ -196,7 +210,8 @@ describe("handleDebuggerDetach", () => {
     deps.tabEvents.onUpdated.fire(42, { status: "complete" });
     await vi.advanceTimersByTimeAsync(0);
 
-    expect(deps.detachTab).toHaveBeenCalledWith(42, "target_crashed");
+    // Called twice: first to clean up old session, then as fallback on relay failure.
+    expect(deps.detachTab).toHaveBeenCalledTimes(2);
     expect(deps.attachTab).not.toHaveBeenCalled();
   });
 

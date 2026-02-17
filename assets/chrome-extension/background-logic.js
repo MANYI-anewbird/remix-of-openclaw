@@ -63,6 +63,10 @@ export function handleDebuggerDetach(source, reason, deps) {
     if (updatedTabId !== tabId || changeInfo.status !== 'complete') return
     cleanup()
     try {
+      // Clean up the old session before reattaching: sends detachedFromTarget
+      // to the relay and removes stale entries from tabBySession / tabs.
+      // The Chrome debugger is already detached so the detach call inside is a no-op.
+      await deps.detachTab(tabId, reason)
       await deps.ensureRelayConnection()
       await deps.attachTab(tabId)
     } catch {
